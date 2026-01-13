@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Counter</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    body{
+      background-color:rgb(6, 167, 248)
+    }
+    .container {
+      
+      margin-top: 1000px;
+      background-color: #333;
+      color: white;
+      width: 80%;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      
+      color: rgb(202, 196, 196);
+      background-color: #333;
+      width: 680px;
+      height: 200px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    textinput:focus, textarea:focus {
+      color: rgb(220, 216, 216);
+      outline: none;
+      border: 2px solid rgb(147, 145, 145);
+    }
+    
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>Live Character Counter</h2>
+    
+        <textarea id="textInput" placeholder="Start typing..."></textarea>
+    
+        <p>Characters: <span id="charCount">0</span></p>
+      </div>
+    
+  </body>
+  <script>
+    const textInput = document.getElementById('textInput');
+    const charCount = document.getElementById('charCount');
+
+    function updateCount() {
+      charCount.textContent = textInput.value.length;
+    }
+
+    textInput.addEventListener('input', updateCount);
+    updateCount();
+  </script>
+</html>
